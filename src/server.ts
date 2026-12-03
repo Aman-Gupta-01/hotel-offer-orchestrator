@@ -5,14 +5,14 @@ import supplierRoute from "./routes/supplierRoute.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 
 const app = express();
-const port = process.env.PORT || 3000;
+const port = Number(process.env.PORT || 3000);
 
 app.use(express.json());
 app.use("/api/hotels", hotelRoute);
 app.use("/", supplierRoute);
 app.use(errorHandler);
 
-const startServer = async () => {
+const startServer = async (): Promise<void> => {
   try {
     await connectRedis();
     app.listen(port, () => {
@@ -24,4 +24,4 @@ const startServer = async () => {
   }
 };
 
-startServer();
+void startServer();

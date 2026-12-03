@@ -1,6 +1,6 @@
 import { Client, Connection } from "@temporalio/client";
 
-export const getHotelOffers = async (city) => {
+export const getHotelOffers = async (city: string) => {
   const connection = await Connection.connect({
     address: process.env.TEMPORAL_ADDRESS || "localhost:7233",
   });

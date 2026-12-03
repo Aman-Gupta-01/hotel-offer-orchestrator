@@ -1,21 +1,23 @@
 import { proxyActivities } from "@temporalio/workflow";
+import type * as activities from "./activities.js";
+import type { HotelOffer, SupplierHotel } from "./types.js";
 
-const { fetchSupplierA, fetchSupplierB } = proxyActivities({
+const { fetchSupplierA, fetchSupplierB } = proxyActivities<typeof activities>({
   startToCloseTimeout: "15 seconds",
   retry: { maximumAttempts: 2, initialInterval: "1 second" },
 });
 
-export async function compareHotelOffers(city) {
+export async function compareHotelOffers(city: string): Promise<HotelOffer[]> {
   const [offersA, offersB] = await Promise.all([
     fetchSupplierA(city),
     fetchSupplierB(city),
   ]);
-  const bestOffers = new Map();
+  const bestOffers = new Map<string, HotelOffer>();
 
-  const addOffers = (hotels, supplier) => {
+  const addOffers = (hotels: SupplierHotel[], supplier: HotelOffer["supplier"]): void => {
     for (const hotel of hotels) {
       const hotelName = hotel.name.trim().toLowerCase();
-      const offer = {
+      const offer: HotelOffer = {
         name: hotel.name,
         price: hotel.price,
         supplier,

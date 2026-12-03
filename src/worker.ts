@@ -2,7 +2,7 @@ import { NativeConnection, Worker } from "@temporalio/worker";
 import { fileURLToPath } from "node:url";
 import * as activities from "./activities.js";
 
-const runWorker = async () => {
+const runWorker = async (): Promise<void> => {
   const address = process.env.TEMPORAL_ADDRESS || "localhost:7233";
   const connection = await NativeConnection.connect({ address });
   const workflowsPath = fileURLToPath(new URL("./workflows.js", import.meta.url));
@@ -18,7 +18,7 @@ const runWorker = async () => {
   await worker.run();
 };
 
-runWorker().catch((error) => {
+void runWorker().catch((error: unknown) => {
   console.error("Temporal worker failed:", error);
   process.exit(1);
 });

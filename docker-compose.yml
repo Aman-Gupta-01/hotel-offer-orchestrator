@@ -42,7 +42,7 @@ services:
 
   api:
     build: .
-    command: ["node", "src/server.js"]
+    command: ["node", "dist/server.js"]
     ports:
       - "3000:3000"
     environment:
@@ -62,7 +62,7 @@ services:
         condition: service_healthy
   worker:
     build: .
-    command: ["node", "src/worker.js"]
+    command: ["node", "dist/worker.js"]
     environment:
       TEMPORAL_ADDRESS: temporal:7233
       TEMPORAL_NAMESPACE: default

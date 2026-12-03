@@ -1,6 +1,6 @@
 # Hotel Offer Orchestrator
 
-Node.js service written in plain JavaScript. It queries two mock hotel suppliers in parallel through a Temporal workflow, chooses the cheapest offer for each hotel name, stores the deduplicated results in Redis, and applies optional price filters in Redis.
+Node.js and TypeScript service. It queries two mock hotel suppliers in parallel through a Temporal workflow, chooses the cheapest offer for each hotel name, stores the deduplicated results in Redis, and applies optional price filters in Redis.
 
 ## Run with Docker Compose
 
@@ -32,10 +32,11 @@ Requires Node.js 22+, npm, Redis, and a running Temporal server on `localhost:72
 
 ```bash
 npm install
+npm run build
 npm start
 ```
 
-In a second terminal, run `npm run start:worker`. Configure `REDIS_URL`, `TEMPORAL_ADDRESS`, `TEMPORAL_NAMESPACE`, and `TEMPORAL_TASK_QUEUE` as needed.
+In a second terminal, run `npm run start:worker`. Configure `REDIS_URL`, `TEMPORAL_ADDRESS`, `TEMPORAL_NAMESPACE`, and `TEMPORAL_TASK_QUEUE` as needed. `npm run build` compiles the TypeScript files in `src/` to JavaScript in `dist/`.
 
 ## Postman
 
