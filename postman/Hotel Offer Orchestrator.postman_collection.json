@@ -1,0 +1,16 @@
+{
+  "info": {
+    "name": "Hotel Offer Orchestrator",
+    "description": "Hotel aggregation API, mock supplier endpoints, Redis price filtering, and supplier health checks.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:3000" }],
+  "item": [
+    { "name": "Hotels - Delhi best offers", "request": { "method": "GET", "url": "{{baseUrl}}/api/hotels?city=delhi" } },
+    { "name": "Hotels - Delhi price range", "request": { "method": "GET", "url": "{{baseUrl}}/api/hotels?city=delhi&minPrice=5000&maxPrice=6000" } },
+    { "name": "Hotels - no results", "request": { "method": "GET", "url": "{{baseUrl}}/api/hotels?city=jaipur" } },
+    { "name": "Supplier A mock", "request": { "method": "GET", "url": "{{baseUrl}}/supplierA/hotels?city=delhi" } },
+    { "name": "Supplier B mock", "request": { "method": "GET", "url": "{{baseUrl}}/supplierB/hotels?city=delhi" } },
+    { "name": "Health", "request": { "method": "GET", "url": "{{baseUrl}}/health" } }
+  ]
+}
